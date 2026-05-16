@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project English to Traditional Chinese Translation"
+  short_description: "Premium English to Traditional Chinese translation with source-first Western occult glossary research"
+  default_prompt: "Use $en-zh-project-translation to scan this English source, build or refresh its glossary, research standard Traditional Chinese terms, and translate it into polished Traditional Chinese."
