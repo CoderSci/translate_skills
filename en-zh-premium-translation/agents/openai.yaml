@@ -1,0 +1,4 @@
+interface:
+  display_name: "English to Traditional Chinese Translation"
+  short_description: "Premium English to Traditional Chinese translation, including large files"
+  default_prompt: "Use $en-zh-premium-translation to translate this English text into polished Traditional Chinese."
