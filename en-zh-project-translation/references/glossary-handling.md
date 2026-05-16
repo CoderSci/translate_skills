@@ -47,6 +47,17 @@ Glossary update format:
 
 Do not create glossary churn for ordinary short texts. For long project files, update the adjacent glossary when new terms appear even if the user only asked for translation.
 
+## Test Translation Glossary Scope
+
+When the user asks for a test translation, sample translation, trial translation, or style tuning pass:
+
+- Do not build a full source glossary unless the user explicitly asks for one.
+- Scan enough of the source to select representative paragraphs and avoid obvious terminology mistakes.
+- Extract and research only terms needed for the selected samples, plus source-level terms that clearly govern those samples.
+- Present key choices in a compact `Terms tested` table when they affect style, doctrine, names, or future consistency.
+- Mark uncertain choices as `provisional` so the user can tune them before full translation.
+- Do not update a source-adjacent glossary file unless the user asks for persistent glossary updates.
+
 ## Research Rules
 
 For any missing, uncertain, historically loaded, or proper-name term:

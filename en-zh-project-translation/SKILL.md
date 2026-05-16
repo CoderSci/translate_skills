@@ -13,6 +13,8 @@ Default to region-neutral Traditional Chinese terminology. Apply Taiwan, Hong Ko
 
 Return only the finished translation unless the user asks for notes, alternatives, a glossary, review comments, or bilingual comparison.
 
+When the user asks for a `test translate`, `sample translation`, `trial translation`, `style test`, or similar tuning pass, do not translate the whole file. Scan the source enough to understand domain and terminology, select representative paragraphs, translate only those samples, and present them for feedback.
+
 ## Source-First Glossary Workflow
 
 For any full chapter, long local file, or domain-heavy Western occult/esoteric source, build or refresh the source-specific glossary before drafting the translation.
@@ -42,6 +44,21 @@ Glossary update format:
 | Source | Translation | Status | Notes |
 | --- | --- | --- | --- |
 | Term | Chosen term | locked / researched / provisional | Short rationale or source of choice |
+
+## Test Translation Mode
+
+When the user asks for a test translation, sample translation, trial translation, style test, or asks to tune the skill:
+
+- Do not process, chunk, or translate the entire file.
+- Scan the full source or its table of contents/headings when available to understand domain, register, and recurring terminology.
+- Select 3-5 representative paragraphs unless the user specifies a different amount.
+- Prefer samples that cover different difficulties: opening/expository prose, dense technical terminology, symbolic or elevated prose, proper-name-heavy material, and one paragraph with long or complex syntax.
+- Avoid selecting only adjacent paragraphs unless one continuous passage is necessary to preserve meaning.
+- Extract and research only the terms needed for the selected samples, plus any obvious source-level terms required to avoid misleading terminology.
+- Output each sample with a short source locator such as heading, paragraph number, or nearby title, then the Traditional Chinese translation.
+- Include a compact `Terms tested` table after the samples when terminology choices are important.
+- Do not write chunk files or final target translation files for test translation unless the user explicitly asks for files.
+- Treat user feedback on the samples as future style and terminology guidance for the same project or source.
 
 ## Large File Workflow
 
@@ -103,6 +120,7 @@ For chunked translation that calls an API endpoint or Codex/OpenAI CLI from the 
 Use the user's requested output format when provided. Otherwise:
 
 - For normal translation requests, output only the polished Traditional Chinese translation.
+- For test translation requests, output only selected representative sample translations plus a compact `Terms tested` table when useful; do not translate the whole file.
 - For review requests, list issues by severity, then provide a corrected translation.
 - For glossary requests, provide a compact term table with source term, chosen translation, rationale, and notes.
 - For alternatives, provide 2-3 clearly labeled options with different register or phrasing.
