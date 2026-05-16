@@ -1,0 +1,4 @@
+interface:
+  display_name: "Traditional Chinese Fluency Revision"
+  short_description: "In-place Traditional Chinese prose polish without meaning drift"
+  default_prompt: "Use $zh-hant-fluency-revision to review this Traditional Chinese Markdown file and directly improve unnatural, unclear, or illogical sentences without changing meaning."
