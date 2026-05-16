@@ -7,20 +7,34 @@ description: Review and revise already translated Traditional Chinese prose, esp
 
 ## Core Behavior
 
-Review already translated Traditional Chinese and directly improve prose that is 不符合中文語句、不通順、邏輯不通, or visibly shaped by source-language syntax. Preserve meaning strictly.
+Review already translated Traditional Chinese and directly improve prose that is 不符合中文語句、不通順、邏輯不通, sentence flow is too long or tangled, or the logic is weakened by missing 連接詞 or 轉折詞. Preserve meaning strictly.
 
 For local files, default to editing the file in place unless the user asks for comments, a report, alternatives, or a separate revised copy. Return a concise completion summary after editing.
 
-Do not retranslate from scratch. Treat the current Chinese text as the base text and revise only where fluency, logic, rhythm, punctuation, or clarity requires it.
+When the user provides multiple files, review each file deliberately and completely. Do not sample, skim, or randomly browse among files; process each provided file paragraph by paragraph with enough surrounding context to preserve local terminology, rhythm, and argument flow.
+
+Do not retranslate from scratch. Treat the current Chinese text as the base text and revise only where fluency, logic, rhythm, punctuation, sentence length, or clarity requires it.
 
 ## What To Fix
 
 - Unnatural Chinese sentence order, English-style relative clauses, stacked modifiers, or noun-heavy translationese.
 - Sentences whose logic is hard to follow because subjects, referents, contrasts, causes, or sequence are unclear.
-- Overlong sentence chains that should be split or recast for Chinese readability.
-- Redundant connectives, repeated pronouns, repeated `的`, weak helper phrases, and padded abstractions.
+- Overlong sentence chains that should be split, reordered, or recast for Chinese readability.
+- Missing or weak 連接詞 and 轉折詞 where the relationship between clauses is unclear, such as contrast, cause, concession, sequence, conclusion, or example.
+- Redundant connectives, repeated pronouns, repeated `的`, weak helper phrases, padded abstractions, and false connectors that make logic look connected while remaining unclear.
 - Awkward punctuation, malformed quotation flow, or paragraph rhythm that impedes reading.
 - Register drift where a sentence becomes too colloquial, too stiff, or too classical compared with its surrounding text.
+
+## Sentence Flow And Logic
+
+Actively inspect sentence length and clause logic, especially in translated literary, religious, philosophical, occult, or academic prose.
+
+- If a sentence carries multiple claims, nested modifiers, citations, contrasts, or cause-effect turns, prefer splitting it into two or more natural Chinese sentences unless the long rhythm is clearly intentional and readable.
+- When splitting, preserve the original order of ideas unless Chinese logic requires a small reorder for clarity.
+- Add a light connector only when the relationship is already implied by context and the Chinese sentence needs it to read smoothly. Common functions include `然而`, `因此`, `於是`, `同時`, `換言之`, `其後`, `由此`, `此外`, `尤其`, `但`, and `則`.
+- Do not add a connector that changes the argument, strengthens a weak claim, turns sequence into causation, or turns parallel ideas into contrast.
+- Prefer Chinese-native flow over mechanical connectors. Sometimes the best repair is to split the sentence, repeat a clear subject, or move the main claim forward rather than adding `因此/然而`.
+- Check paragraph-to-paragraph transitions when a paragraph opens abruptly after a quote, image caption, page marker, or dense argument. Add or adjust wording only if the relation is clear from context.
 
 ## Meaning Preservation Rules
 
@@ -50,15 +64,21 @@ For Western occult, esoteric, religious, philosophical, Masonic, Rosicrucian, He
 ## Workflow
 
 1. Read enough of the file or passage to infer genre, register, structure, recurring terminology, and paragraph rhythm.
-2. Review paragraph by paragraph, using surrounding context before changing a sentence.
-3. Make targeted sentence-level or paragraph-level edits only where the Chinese is awkward, unclear, illogical, or syntactically unnatural.
-4. Preserve Markdown and protected text exactly unless prose inside it needs polishing.
-5. Run a final QA pass:
+2. If multiple files are provided, handle every file in turn and complete a paragraph-by-paragraph pass for one file before moving to the next. Keep brief notes on repeated terminology or style choices that should remain consistent across files.
+3. Review paragraph by paragraph, using surrounding context before changing a sentence. For long files, continue systematically through the file rather than selecting only the most visible or easiest passages.
+4. Identify overlong sentences and decide whether to split, reorder, or recast them so they read as natural Traditional Chinese.
+5. Check whether each sentence and paragraph has enough logical linkage. Add or adjust 連接詞/轉折詞 only when the implied relationship is clear and the current Chinese feels abrupt or logically underconnected.
+6. Make targeted sentence-level or paragraph-level edits only where the Chinese is awkward, unclear, illogical, too long, underconnected, or syntactically unnatural.
+7. Preserve Markdown and protected text exactly unless prose inside it needs polishing.
+8. Run a final QA pass:
    - Meaning is unchanged.
    - Traditional Chinese script is consistent.
    - Markdown still parses.
    - Terminology remains stable.
+   - Every provided file has been reviewed paragraph by paragraph, without random sampling or partial browsing.
    - Punctuation and quotation marks are coherent.
+   - Overlong sentences have been split or justified by readable rhythm.
+   - Connectors and transitions clarify existing logic without adding new meaning.
    - The revised prose reads naturally as Chinese, not as source-language syntax with Chinese words.
 
 ## Output Modes
