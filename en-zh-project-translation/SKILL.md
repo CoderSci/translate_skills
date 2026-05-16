@@ -85,7 +85,8 @@ For chunked translation that calls an API endpoint or Codex/OpenAI CLI from the 
    - Translate all source content without summarizing, omitting, adding unsupported meaning, or over-explaining.
    - Keep ambiguity when the source is ambiguous, unless the target language requires a grammatical choice.
    - Preserve rhetorical force, authorial stance, hedging, emphasis, and level of certainty.
-   - Do not let English or Latin sentence logic control the Chinese. After understanding the source, recast clauses into natural Traditional Chinese rhythm while preserving meaning.
+   - Do not let English or Latin sentence logic control the Chinese. After understanding the source, recast clauses into natural Traditional Chinese rhythm and Chinese sentence order while preserving meaning.
+   - Prefer Chinese-first sentence shaping: put the main claim where Chinese expects it, split long English periodic sentences, reduce stacked modifiers, avoid repeated pronouns, and turn noun-heavy English abstractions into clear Chinese verbs or clauses when fidelity allows.
 
 3. Localize and polish:
    - Use natural written Traditional Chinese rather than word-for-word English syntax.
@@ -102,14 +103,18 @@ For chunked translation that calls an API endpoint or Codex/OpenAI CLI from the 
    - Apply the source-adjacent glossary before bundled references.
    - For Western occult material, apply `references/western-occult-glossary.md` as fallback guidance.
    - For alchemical, Hermetic, or Rosicrucian-alchemical material, apply `references/alchemical-glossary.md` as fallback guidance.
+   - Translate capitalized Hermetic `Mind` as `心智` by default, including `Supreme Mind`, `Universal Mind`, `Divine Mind`, `Second Mind`, and `My Mind`, unless a source-specific glossary explicitly chooses another term. Keep it distinct from `soul` (`靈魂`), `spirit` (`靈`), `intellect` (`智性`), `thought` (`思想`), and ordinary lowercase `mind` when context is psychological rather than Hermetic-noetic.
    - Explicitly distinguish recurring source terms before translating, especially terms such as `spirit`, `soul`, `mind`, `intellect`, `matter`, `substance`, `body`, `form`, `nature`, `mystery`, `initiation`, `symbol`, `rite`, `Art`, `Work`, `science`, `operation`, `light`, `darkness`, `fire`, `water`, `mercury`, `sulphur`, `stone`, and `elixir`.
    - Do not translate code identifiers, file paths, command names, environment variables, URLs, HTML/XML tags, Markdown syntax, ICU placeholders, printf placeholders, or variables unless explicitly instructed.
    - Use `references/glossary-handling.md` whenever glossaries, terms, names, UI strings, or repeated terminology matter.
 
 5. Run final QA:
    - Check every sentence for fidelity, completeness, fluency, script consistency, formatting preservation, punctuation, terminology, and number/unit accuracy.
+   - Treat residual English in the deliverable as a QA defect unless it is protected text (URLs, code, file paths, identifiers, placeholders, required original titles, or explicitly preserved names). Translate all ordinary English headings, captions, prose, labels, notes, image alt text, and source-visible terms into Traditional Chinese.
+   - If an English term, title, institution, proper name, ritual name, or technical phrase remains because its translation is uncertain, research reliable sources before finalizing. Prefer established Traditional Chinese usage; if none exists, choose a faithful transliteration or semantic rendering, add it to the glossary as `researched` or `provisional`, and keep the English only when preservation is necessary for identification.
    - Compare against the rubric in `references/qa-rubric.md` for high-stakes or publishable output.
    - For Western occult, Hermetic, symbolic, or alchemical text, run a style-specific QA pass: flag repeated calques such as `使……成為……`, `由……而……`, `在……之中`, `藉……而……`, `合理地……`, `操作可能……`, and revise unless the phrase is genuinely the best Chinese. Also flag over-classical drift from repeated `吾、汝、之、者、乃、蓋、遂、於、其、此等、諸、未嘗`; replace with natural Chinese except in short declarations, invocations, or deliberately ritual lines.
+   - Check that the final translation reads as Chinese prose rather than English sentence order with Chinese words: revise long front-loaded modifiers, literal relative clauses, excess passive voice, repeated `的`, and chained `of`-style noun phrases.
    - For Hermetic/alchemical primary texts, additionally check pronoun density, operation clarity, and term stability: reduce ambiguous repeated `它`; clarify key symbolic referents; prefer material-state diction such as `濃厚者` over sensory/emotional diction like `濃烈者`; avoid modern explanatory terms such as `構成` or `蛋白性`; and keep `tincture/to tinge/fix/retain/fugitive` consistently mapped according to `references/alchemical-glossary.md`.
    - For source-first glossary work, verify every locked glossary term appears consistently in the final translation unless context justifies a documented exception.
    - If a target sample was provided, compare the draft against it for style only: sentence density, elevated verbs, invocation rhythm, paragraph breaks, and absence of explanatory padding. Keep glossary terms stable even where the sample uses alternate terms.

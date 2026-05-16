@@ -35,7 +35,7 @@ Style target:
 - Prefer `我、你、的、這、因此、於是、在、這些、眾多、從未、不致被看見` for ordinary narrative and explanation. Use `吾、汝、之、者、乃、蓋、遂、於、其、此等、諸、未嘗、不得窺見` sparingly, mainly in short invocations, maxims, solemn declarations, or formulaic Hermetic speech.
 - Keep symbolic density and philosophical cadence; let images such as fire, water, darkness, purification, death, rebirth, sun, moon, sulphur, mercury, king, queen, crow, phoenix, stone, lead, and gold carry meaning.
 - Use parallel phrasing when the source supports it, such as `不是……而是……`, `凡……皆……`, `若……便……`, `非因……而是因……`.
-- Prefer glossary-consistent alchemical diction such as `煉金術`, `硫黃`, `水銀`, `靈`, `形體`, `爐火`, `爐鼎`, `瓶中`, `黑化`, `白化`, `赤化`, `淨化`, `腐敗`, `再生`, `神性`, `靈魂`, `心識`, `本性`, `光明`.
+- Prefer glossary-consistent alchemical and occult diction such as `煉金術`, `硫黃`, `水銀`, `靈`, `形體`, `爐火`, `爐鼎`, `瓶中`, `黑化`, `白化`, `赤化`, `淨化`, `腐敗`, `再生`, `神性`, `靈魂`, `心智`, `本性`, `光明`.
 - Preserve solemnity and mystery without becoming obscure, overwrought, or pseudo-classical.
 - Avoid casual modern phrasing, explanatory paraphrase, internet idioms, and region-specific colloquialisms unless the user asks for them.
 - Do not add new metaphysical claims. Maintain the source meaning even while elevating the register.
@@ -65,6 +65,8 @@ Register balance for `半文半白的秘傳譯體`:
 Anti-translationese and anti-pseudo-classical rules:
 
 - Avoid repeating English clause skeletons such as `使……成為……`, `由……而……`, `在……之中`, `藉……而……`, `對……的……`, `關於……的……`, and `是……的……`. Prefer re-ordered clauses and natural connectors such as `因此`, `於是`, `以`, `因`, `讓`, `將`, `把`; use `乃、於、其、所謂` only where the line deliberately keeps ritual cadence.
+- Make every sentence conform to Chinese sentence logic after meaning is understood. Move the main claim to a natural Chinese position, split long English periodic sentences, reduce stacked prepositional phrases, and replace English `of` chains with clear Chinese clauses or compact noun phrases.
+- Do not preserve English modifier order merely for fidelity. When an English sentence begins with long participial or relative clauses, recast it into Chinese sequence: setting or condition first, action next, consequence last.
 - Also flag unresolved literal forms such as `使它脫離自身`, `在其赤色中受父者`, `你所思量要解開的一切繫結`, and `凡你聽見的，都要審慎思之` when the surrounding prose is semi-vernacular. Revise toward clear solemn Chinese such as `使它從自身中被引出`, `這靈，是在赤色中受父而生者`, `你想解開的一切結`, and `凡你聽見的，都要審慎思量`.
 - Do not overuse abstract nouns. If a sentence piles up terms such as `形體、實體、本性、物質、配置、操作、知識、科學、智慧`, decide which are technical terms and which should be recast as verbs or concrete images.
 - Split long English periodic sentences into two or more Chinese sentences when rhythm, hierarchy, or readability improves. Preserve all conditions and causality, but do not force every subordinate clause into one sentence.
@@ -82,8 +84,8 @@ Example style:
 Revision examples:
 
 ```text
-Too archaic: 歷年既久，吾未嘗廢其試驗，亦未惜心識之勞。
-Preferred: 多年以來，我從未停止試驗，也未吝惜心識上的勞苦。
+Too archaic: 歷年既久，吾未嘗廢其試驗，亦未惜心智之勞。
+Preferred: 多年以來，我從未停止試驗，也未吝惜心智上的勞苦。
 
 Too archaic: 此乃吾所負之債，願償於信者。
 Preferred: 這是我所負的一筆債，我願向信者償還。
@@ -102,7 +104,7 @@ Preferred: 取那飛鳥，在其飛翔時將之淹沒；將飛鳥與污穢分開
 Too compressed: 因此要持守我的教導，並默想它們，讓你的心也能孕育其義，彷彿你自己就是我如今所教之事的作者。
 Preferred: 因此，要持守我的教導，並默想其義；也要預備你的心，使它能孕育此義，彷彿你自己就是我如今所教之事的作者。
 
-Too padded: 多年以來，我從未停止試驗，也未吝惜心識上的勞苦。
+Too padded: 多年以來，我從未停止試驗，也未吝惜心智上的勞苦。
 Concise but safe: 多年以來，我未嘗停止試驗，亦未吝惜心神的勞苦。
 
 Too padded: 這些話不是要為作惡者辯護，而是要使善者受益。

@@ -36,6 +36,12 @@ Use this glossary as fallback guidance for Western occult, esoteric, Hermetic, Q
 | Eleusinian Mysteries | 厄琉息斯祕儀 | Established classical term. |
 | oracle | 神諭 | Keep distinct from divination tools when needed. |
 | hierophant | 祭司長 / 祕儀導師 | For Tarot card, use `教皇` only if following that deck convention. |
+| Mind | 心智 | Use for capitalized Hermetic/noetic principle, including `Supreme Mind`, `Universal Mind`, `Divine Mind`, and `Second Mind`. Keep distinct from `soul` (`靈魂`), `spirit` (`靈`), `intellect` (`智性`), and ordinary psychological lowercase `mind`. |
+| Universal Mind | 宇宙心智 | Hermetic/noetic principle. |
+| Supreme Mind | 至高心智 | Hermetic/noetic principle. |
+| Divine Mind | 神聖心智 | Hermetic/noetic principle. |
+| Second Mind | 第二心智 | Hermetic/noetic principle. |
+| intellect | 智性 | Use for the faculty or quality of intellect; keep distinct from Hermetic `Mind` (`心智`) and ordinary reason/reasoning. |
 
 ## Qabbalah
 
@@ -110,5 +116,6 @@ Use this glossary as fallback guidance for Western occult, esoteric, Hermetic, Q
 
 - Do not rely on this glossary blindly. For each long source, scan the file first and build or refresh the source-adjacent glossary.
 - Preserve distinctions the source makes, especially `spirit/soul/mind/intellect`, `mystery/secret/rite`, `symbol/sign/emblem`, `initiation/ordination/consecration`, and `magic/magick/sorcery`.
+- For this project, capitalized Hermetic `Mind` defaults to `心智`, not `心識`.
 - When a term has multiple established Chinese renderings, choose one per source, record alternatives in the glossary notes, and keep the translation stable.
 - Prefer solemn, readable Traditional Chinese for occult prose; avoid both modern paraphrase that flattens symbolism and excessive imitation classical Chinese.
