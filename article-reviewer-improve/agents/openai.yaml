@@ -1,0 +1,4 @@
+interface:
+  display_name: "Article Reviewer Improve"
+  short_description: "Improve Markdown via the local npm CLI"
+  default_prompt: "Use $article-reviewer-improve to improve this Markdown file in place with npm run improve:file."

@@ -62,13 +62,19 @@ When the user asks for a test translation, sample translation, trial translation
 
 ## Large File Workflow
 
-When the source is too large to translate reliably in one pass, split it before drafting.
+When the source is large enough that translating it in one pass would reduce quality, split it before drafting. Prioritize translation quality over speed or convenience; never force an oversized source into one prompt if doing so would weaken terminology control, contextual understanding, style polish, or QA depth.
 
+- Use chunking proactively for long chapters, books, dense philosophical or occult texts, heavily formatted files, or any source whose length would make careful glossary work, faithful drafting, literary polishing, and QA hard to complete in one pass.
+- Before chunking, scan the whole source to understand the argument, structure, recurring terms, symbolic system, voice, and likely cross-references. Do not translate chunks blindly from isolated excerpts.
 - Prefer semantic splits: chapters, headings, sections, paragraphs, table rows, or other stable boundaries. Do not split inside code blocks, Markdown tables, HTML/XML tags, citations, placeholders, or sentence-critical context.
+- Keep chunks small enough for premium work. Each chunk must leave enough context budget for source review, glossary enforcement, faithful translation, style polishing, and QA; if a chunk feels crowded, split it further.
 - Create a sibling chunk directory such as `<source>.chunks/` and write chunk files with zero-padded sequence numbers.
 - Build or refresh the adjacent glossary from the full source before translating chunks, then keep the same glossary locked across every chunk.
-- Translate chunks sequentially into matching target chunk files, preserving structure and numbering so reassembly is deterministic.
-- After all chunks are translated, concatenate them into the final target file, then run one whole-document QA pass for missing sections, duplicate boundaries, terminology drift, heading/table integrity, and tone consistency.
+- Create a compact context packet for chunk translation when useful: document summary, current section path, previous/next heading, relevant glossary entries, recurring symbols, style register, and any unresolved terms. Use the packet to maintain continuity without overloading the translation prompt.
+- Translate chunks sequentially into matching target chunk files, preserving structure and numbering so reassembly is deterministic. For each chunk, perform the full workflow at chunk scale: understand source, draft faithfully, polish into natural Traditional Chinese, enforce glossary/protected text, and run local QA before moving on.
+- At chunk boundaries, compare the end of the previous translated chunk and the beginning of the next one for continuity of pronouns, referents, paragraph flow, register, and terminology. Revise boundary text when needed.
+- After all chunks are translated, concatenate them into the final target file, then run one whole-document QA pass for missing sections, duplicate boundaries, terminology drift, heading/table integrity, cross-reference consistency, and tone consistency.
+- If quality would suffer from translating all chunks in a single turn, translate fewer chunks per turn and keep an explicit progress record. It is better to continue across multiple passes than to sacrifice accuracy, fluency, or final QA because the text is large.
 
 For chunked translation that calls an API endpoint or Codex/OpenAI CLI from the terminal, do not run the API call inside the sandbox. The sandbox cannot reliably reach the endpoint. Request or use an unrestricted execution path directly, for example an approved `codex -a never exec ...` command or an escalated terminal command, and keep file writes scoped to the workspace or skill directory.
 

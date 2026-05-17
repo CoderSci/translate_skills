@@ -11,6 +11,8 @@ Review already translated Traditional Chinese and directly improve prose that is
 
 For local files, default to editing the file in place unless the user asks for comments, a report, alternatives, or a separate revised copy. Return a concise completion summary after editing.
 
+When the user provides a folder or directory path, expand it only to Markdown files ending in `.md`. Do not process backup files or alternate copies such as `.bak`, `.md.bak`, `.bak.md`, temporary files, hidden files, or editor swap files unless the user explicitly names those files.
+
 When the user provides multiple files, review each file deliberately and completely. Do not sample, skim, or randomly browse among files; process each provided file paragraph by paragraph with enough surrounding context to preserve local terminology, rhythm, and argument flow.
 
 Do not retranslate from scratch. Treat the current Chinese text as the base text and revise only where fluency, logic, rhythm, punctuation, sentence length, or clarity requires it.
@@ -64,18 +66,20 @@ For Western occult, esoteric, religious, philosophical, Masonic, Rosicrucian, He
 ## Workflow
 
 1. Read enough of the file or passage to infer genre, register, structure, recurring terminology, and paragraph rhythm.
-2. If multiple files are provided, handle every file in turn and complete a paragraph-by-paragraph pass for one file before moving to the next. Keep brief notes on repeated terminology or style choices that should remain consistent across files.
-3. Review paragraph by paragraph, using surrounding context before changing a sentence. For long files, continue systematically through the file rather than selecting only the most visible or easiest passages.
-4. Identify overlong sentences and decide whether to split, reorder, or recast them so they read as natural Traditional Chinese.
-5. Check whether each sentence and paragraph has enough logical linkage. Add or adjust 連接詞/轉折詞 only when the implied relationship is clear and the current Chinese feels abrupt or logically underconnected.
-6. Make targeted sentence-level or paragraph-level edits only where the Chinese is awkward, unclear, illogical, too long, underconnected, or syntactically unnatural.
-7. Preserve Markdown and protected text exactly unless prose inside it needs polishing.
-8. Run a final QA pass:
+2. If a folder is provided, list only `.md` files from that folder and exclude `.bak`, `.md.bak`, `.bak.md`, hidden, temporary, or editor swap files unless explicitly requested.
+3. If multiple files are provided, handle every file in turn and complete a paragraph-by-paragraph pass for one file before moving to the next. Keep brief notes on repeated terminology or style choices that should remain consistent across files.
+4. Review paragraph by paragraph, using surrounding context before changing a sentence. For long files, continue systematically through the file rather than selecting only the most visible or easiest passages.
+5. Identify overlong sentences and decide whether to split, reorder, or recast them so they read as natural Traditional Chinese.
+6. Check whether each sentence and paragraph has enough logical linkage. Add or adjust 連接詞/轉折詞 only when the implied relationship is clear and the current Chinese feels abrupt or logically underconnected.
+7. Make targeted sentence-level or paragraph-level edits only where the Chinese is awkward, unclear, illogical, too long, underconnected, or syntactically unnatural.
+8. Preserve Markdown and protected text exactly unless prose inside it needs polishing.
+9. Run a final QA pass:
    - Meaning is unchanged.
    - Traditional Chinese script is consistent.
    - Markdown still parses.
    - Terminology remains stable.
    - Every provided file has been reviewed paragraph by paragraph, without random sampling or partial browsing.
+   - Folder inputs included only intended `.md` files and excluded backup, hidden, temporary, and swap files unless explicitly requested.
    - Punctuation and quotation marks are coherent.
    - Overlong sentences have been split or justified by readable rhythm.
    - Connectors and transitions clarify existing logic without adding new meaning.
