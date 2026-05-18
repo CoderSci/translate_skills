@@ -59,7 +59,8 @@ npm run improve:file -- ../../books/some-folder
 6. Watch the command output. It should report found Markdown files, processed chunks, saved files, and `.bak` backup paths.
 7. If sandboxed execution fails with `fetch failed` or another likely network error, rerun the same `npm run improve:file` command with escalated permission and a concise justification that references the user's explicit OpenRouter data-export approval.
 8. If the command fails for any other reason, report the exact failure and do not manually patch around partial results unless the user asks.
-9. After success, summarize the files improved and mention that backups were created as `.bak` files.
+9. Only after the full command completes without error, delete the `.bak` backup files created by that successful run. Use the command output and target scope to identify only those sibling `filename.md.bak` files; do not delete backups from failed or partial runs.
+10. After success and backup cleanup, summarize the files improved and mention that the successful-run `.bak` files were removed.
 
 ## Command Semantics
 
@@ -68,6 +69,7 @@ npm run improve:file -- ../../books/some-folder
 - Empty files fail.
 - The script stops on the first failed file.
 - Each successful file replacement is written through a temporary file and backed up to `filename.md.bak`.
+- Successful-run `.bak` files should be treated as temporary safety files and cleaned up after the entire approved command finishes without error.
 
 ## Operational Notes
 
